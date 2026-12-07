@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.db
+*.sqlite3
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+tmp/
+output/
+*.log
+.DS_Store
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Generated runtime data
+data/uploads/*
+!data/uploads/.gitkeep
