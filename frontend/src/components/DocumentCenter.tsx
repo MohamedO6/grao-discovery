@@ -1,0 +1,192 @@
+import { useState, useEffect } from "react";
+import { FileText, Upload, ArrowUpRight } from "lucide-react";
+import { DashboardState, Action } from "@/lib/api";
+import type { Constraint } from "@/lib/types";
+export default function DocumentCenter({
+  state,
+  act,
+  busy,
+  evidence,
+}: {
+  state: DashboardState;
+  act: Action;
+  busy: string;
+  evidence: Constraint | null;
+}) {
+  const [selected, setSelected] = useState(
+    evidence?.source_doc_id || state.documents[0]?.id,
+  );
+  const [quote, setQuote] = useState(evidence);
+  useEffect(() => {
+    if (evidence) {
+      setSelected(evidence.source_doc_id);
+      setQuote(evidence);
+    }
+  }, [evidence]);
+  const doc =
+    state.documents.find((d) => d.id === selected) || state.documents[0];
+  const [drag, setDrag] = useState(false);
+  async function upload(file?: File) {
+    if (!file) return;
+    const form = new FormData();
+    form.append("file", file);
+    await act("/documents", form);
+  }
+  return (
+    <>
+      <div className="view-heading">
+        <div>
+          <div className="eyebrow">SOURCE OF TRUTH / DOCUMENT CONTROL</div>
+          <h1>Documents & evidence</h1>
+          <p>
+            Page-level provenance with SHA-256 identity and exact source
+            quotations.
+          </p>
+        </div>
+        <span className="shift-tag">
+          {state.documents.length} CONTROLLED SOURCES
+        </span>
+      </div>
+      <div className="document-layout">
+        <aside className="panel document-list">
+          <div className="panel-header">
+            <span>DOCUMENT REGISTER</span>
+          </div>
+          {state.documents.map((d) => (
+            <button
+              className={`document-item ${d.id === doc?.id ? "selected" : ""}`}
+              key={d.id}
+              onClick={() => {
+                setSelected(d.id);
+                setQuote(null);
+              }}
+            >
+              <FileText size={19} />
+              <div>
+                <strong>{d.title}</strong>
+                <span className="micro">
+                  {d.doc_type} / V{d.version} / {d.pages.length} PAGES
+                </span>
+                <code>{d.sha256.slice(0, 18)}</code>
+              </div>
+            </button>
+          ))}
+          <label
+            className={`upload-zone ${drag ? "dragging" : ""}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDrag(true);
+            }}
+            onDragLeave={() => setDrag(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDrag(false);
+              if (!busy) void upload(e.dataTransfer.files[0]);
+            }}
+          >
+            <Upload size={22} />
+            <strong>Upload a source PDF</strong>
+            <span>Drop here or browse · text layer · up to 20 MB</span>
+            <input
+              aria-label="Upload PDF"
+              type="file"
+              accept="application/pdf"
+              disabled={!!busy}
+              onChange={(e) => {
+                void upload(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </aside>
+        <section className="panel document-view">
+          <div className="panel-header">
+            <span>
+              <FileText size={15} />
+              {doc?.title}
+            </span>
+            {doc && (
+              <a
+                href={`/api/documents/${doc.id}/pdf`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open PDF <ArrowUpRight size={14} />
+              </a>
+            )}
+          </div>
+          <div className="document-meta">
+            <span>
+              <b>VERSION</b>
+              {doc?.version}
+            </span>
+            <span>
+              <b>EFFECTIVE</b>
+              {doc?.effective_date}
+            </span>
+            <span className="hash-full">
+              <b>SHA-256</b>
+              <code>{doc?.sha256}</code>
+            </span>
+          </div>
+          <div className="pdf-text">
+            {doc?.pages.map((p) => {
+              const text = p.text.replace(/\s+/g, " ").trim();
+              const q =
+                quote?.page_number === p.page_number
+                  ? quote.exact_quote.replace(/\s+/g, " ").trim()
+                  : "";
+              const index = q ? text.indexOf(q) : -1;
+              return (
+                <article className="document-page" key={p.page_number}>
+                  <span className="page-label">
+                    PAGE {String(p.page_number).padStart(2, "0")} / EXTRACTED
+                    TEXT LAYER
+                  </span>
+                  <div>
+                    {index >= 0 ? (
+                      <>
+                        {text.slice(0, index)}
+                        <mark>{q}</mark>
+                        {text.slice(index + q.length)}
+                      </>
+                    ) : (
+                      p.text
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+        <aside className="panel evidence-list">
+          <div className="panel-header">
+            <span>LINKED RULES</span>
+          </div>
+          {state.constraints
+            .filter((c) => c.source_doc_id === doc?.id)
+            .map((c) => (
+              <button
+                key={c.id}
+                className={`evidence-item ${quote?.id === c.id ? "selected" : ""}`}
+                onClick={() => setQuote(c)}
+              >
+                <span className={`badge ${c.approval_status}`}>
+                  {c.approval_status}
+                </span>
+                <strong>{c.title}</strong>
+                <span className="micro">
+                  PAGE {c.page_number} / {c.constraint_type}
+                </span>
+              </button>
+            ))}
+          {!state.constraints.some((c) => c.source_doc_id === doc?.id) && (
+            <div className="empty">
+              Run discovery to link source evidence to typed rules.
+            </div>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}

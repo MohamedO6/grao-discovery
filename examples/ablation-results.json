@@ -1,0 +1,68 @@
+{
+  "benchmark_mode": "deterministic_replay",
+  "fixture_count": 18,
+  "rows": [
+    {
+      "mode": "baseline",
+      "name": "Fixed Baseline",
+      "precision": 0,
+      "recall": 0.0,
+      "trap_rejection_rate": 100.0,
+      "unapproved_critical_admissions": 0,
+      "executable_first_time_rate": 100,
+      "oracle_hard_constraint_violations": 6,
+      "avg_latency_ms": 0.94,
+      "solver_status": "OPTIMAL",
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 6
+    },
+    {
+      "mode": "single",
+      "name": "Single Extractor + Solver",
+      "precision": 0.3333,
+      "recall": 1.0,
+      "trap_rejection_rate": 0.0,
+      "unapproved_critical_admissions": 3,
+      "executable_first_time_rate": 0,
+      "oracle_hard_constraint_violations": null,
+      "avg_latency_ms": 0.16,
+      "solver_status": "MODEL_INVALID",
+      "true_positives": 6,
+      "false_positives": 12,
+      "false_negatives": 0
+    },
+    {
+      "mode": "grao",
+      "name": "GRAO Discovery + Shield",
+      "precision": 1.0,
+      "recall": 1.0,
+      "trap_rejection_rate": 100.0,
+      "unapproved_critical_admissions": 0,
+      "executable_first_time_rate": 100,
+      "oracle_hard_constraint_violations": 0,
+      "avg_latency_ms": 1.3,
+      "solver_status": "OPTIMAL",
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0
+    },
+    {
+      "mode": "oracle",
+      "name": "Engineer Oracle",
+      "precision": 1.0,
+      "recall": 1.0,
+      "trap_rejection_rate": 100.0,
+      "unapproved_critical_admissions": 0,
+      "executable_first_time_rate": 100,
+      "oracle_hard_constraint_violations": 0,
+      "avg_latency_ms": 1.26,
+      "solver_status": "OPTIMAL",
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0
+    }
+  ],
+  "methodology": "18 labelled synthetic extraction fixtures; each mode sees identical evidence. Separate full-corpus schedule execution is checked against independent engineer rules. Single Extractor is a deterministic proxy for ungated single-LLM extraction, not a live-LLM evaluation. GRAO approvals are explicitly simulated by the labelled engineer fixture. Null violations means no executable plan, not zero violations. Latency includes extraction fixture evaluation and one plant solve divided by 18.",
+  "generated_at": "2026-12-07T22:47:30.517867+00:00"
+}

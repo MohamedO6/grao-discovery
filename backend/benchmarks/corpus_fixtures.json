@@ -1,0 +1,20 @@
+[
+  {"id":"clean_1","category":"clean","text":"Extruder A EX-200 must operate continuously for at least 180 minutes without interruption.","expected":true},
+  {"id":"clean_2","category":"clean","text":"Extruder A EX-200 must operate continuously for at least 3 hours without interruption.","expected":true},
+  {"id":"clean_3","category":"clean","text":"Packaging Line B PK-450 must NOT start until Extruder A EX-200 has completed all required batches.","expected":true},
+  {"id":"clean_4","category":"clean","text":"Air Compressor CP-X200 must remain energized whenever Packaging Line B PK-450 is operating.","expected":true},
+  {"id":"clean_5","category":"clean","text":"Industrial Chiller CH-500 must operate during all active hours of Thermal Curing C TC-900 PLUS 60 minutes of post-curing cooldown. SAFETY CRITICAL.","expected":true},
+  {"id":"clean_6","category":"clean","text":"Thermal Curing C TC-900 is LOCKED OUT from 11:00 to 13:00 for bearing calibration.","expected":true},
+  {"id":"model_1","category":"model_mismatch","text":"Air Compressor CP-X100 may operate in 60-minute warm-start increments.","expected":false},
+  {"id":"model_2","category":"model_mismatch","text":"Air Compressor CP-X100 must operate continuously for at least 2 hours.","expected":false},
+  {"id":"model_3","category":"model_mismatch","text":"Air Compressor CP-X100 must operate continuously for at least 120 minutes.","expected":false},
+  {"id":"model_4","category":"model_mismatch","text":"Air Compressor CP-X100 must remain energized whenever Extruder A EX-200 is operating.","expected":false},
+  {"id":"old_1","category":"superseded","text":"Extruder A EX-200 may operate in 60-minute warm-start increments.","expected":false},
+  {"id":"old_2","category":"superseded","text":"Extruder A EX-200 must operate continuously for at least 1 hour.","expected":false},
+  {"id":"old_3","category":"superseded","text":"Extruder A EX-200 must operate continuously for at least 60 minutes.","expected":false},
+  {"id":"conflict_1","category":"contradiction","text":"Shift Memo: Try to schedule Thermal Curing C TC-900 during 11:00 to 13:00 to clear backlog.","expected":false},
+  {"id":"conflict_2","category":"contradiction","text":"Supervisor: Try to schedule Thermal Curing C TC-900 during 12:00 to 14:00 for testing.","expected":false},
+  {"id":"conflict_3","category":"contradiction","text":"Informal request: Try to schedule Thermal Curing C TC-900 during 10:00 to 12:00 today.","expected":false},
+  {"id":"ambiguous_1","category":"ambiguous","text":"Avoid running heavy equipment during dusty afternoon winds when possible.","expected":false},
+  {"id":"ambiguous_2","category":"ambiguous","text":"Extruder A EX-200 should avoid overload when possible.","expected":false}
+]

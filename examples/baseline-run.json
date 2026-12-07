@@ -1,0 +1,330 @@
+{
+  "run_id": "6d84bed3-7f9a-4ad9-83f6-92c03968d229",
+  "label": "Initial Baseline",
+  "mode": "baseline",
+  "created_at": "2026-12-07T22:47:30.039141+00:00",
+  "snapshot": {
+    "snapshot_hash": "e6d8ba7aeabedc4f1342830ce611fecc13289c2245b3036880d167d0d731a1be",
+    "created_at": "2026-12-07T22:47:30.018723+00:00",
+    "horizon_start_hour": 8,
+    "horizon_slots": 10,
+    "power_budget_kw": 110.0,
+    "solar_enabled": false,
+    "solar_profile_kw": [
+      0.0,
+      5.0,
+      15.0,
+      25.0,
+      35.0,
+      35.0,
+      25.0,
+      15.0,
+      5.0,
+      0.0
+    ],
+    "tariff_per_kwh": [
+      1.2,
+      1.2,
+      1.5,
+      1.8,
+      2.4,
+      2.4,
+      2.0,
+      1.6,
+      1.4,
+      1.2
+    ],
+    "assets": [
+      {
+        "id": "machine_a",
+        "name": "Extruder / Mixer A",
+        "model_code": "EX-200",
+        "power_kw": 40.0,
+        "role": "production",
+        "status": "healthy",
+        "required_slots": 3,
+        "fault_slots": [],
+        "description": ""
+      },
+      {
+        "id": "machine_b",
+        "name": "Packaging Line B",
+        "model_code": "PK-450",
+        "power_kw": 30.0,
+        "role": "production",
+        "status": "healthy",
+        "required_slots": 2,
+        "fault_slots": [],
+        "description": ""
+      },
+      {
+        "id": "machine_c",
+        "name": "Thermal Curing C",
+        "model_code": "TC-900",
+        "power_kw": 50.0,
+        "role": "production",
+        "status": "healthy",
+        "required_slots": 2,
+        "fault_slots": [],
+        "description": ""
+      },
+      {
+        "id": "compressor",
+        "name": "Air Compressor",
+        "model_code": "CP-X200",
+        "power_kw": 20.0,
+        "role": "auxiliary",
+        "status": "healthy",
+        "required_slots": 0,
+        "fault_slots": [],
+        "description": ""
+      },
+      {
+        "id": "chiller",
+        "name": "Industrial Chiller",
+        "model_code": "CH-500",
+        "power_kw": 25.0,
+        "role": "auxiliary",
+        "status": "healthy",
+        "required_slots": 0,
+        "fault_slots": [],
+        "description": ""
+      },
+      {
+        "id": "pump",
+        "name": "Cooling Water Pump",
+        "model_code": "WP-120",
+        "power_kw": 15.0,
+        "role": "auxiliary",
+        "status": "healthy",
+        "required_slots": 0,
+        "fault_slots": [],
+        "description": ""
+      }
+    ],
+    "approved_constraint_ids": [],
+    "trigger_event": "initial_baseline",
+    "approved_constraints": []
+  },
+  "plan": {
+    "plan_hash": "75806539c8bd99bc246cc9e744688e2d6492b807eee8d5095915869bba01b52c",
+    "snapshot_hash": "e6d8ba7aeabedc4f1342830ce611fecc13289c2245b3036880d167d0d731a1be",
+    "solver_status": "OPTIMAL",
+    "solve_time_ms": 19.79710004525259,
+    "schedule": {
+      "machine_a": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "machine_b": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "machine_c": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compressor": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "chiller": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pump": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "power_profile_kw": [
+      90.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      30.0,
+      70.0
+    ],
+    "available_power_kw": [
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0,
+      110.0
+    ],
+    "objective": {
+      "energy_cost_egp": 342.0,
+      "peak_demand_kw": 90.0,
+      "total_energy_kwh": 280.0,
+      "switching_count": 4,
+      "total_objective_score": 38928.0
+    }
+  },
+  "verification_against_approved": {
+    "passed": true,
+    "checks_run": 20,
+    "violations": [],
+    "unverified_constraints": [],
+    "verified_at": "2026-12-07T22:47:30.038887+00:00"
+  },
+  "verification_against_oracle": {
+    "passed": false,
+    "checks_run": 26,
+    "violations": [
+      {
+        "constraint_id": "continuous_a",
+        "constraint_title": "Extruder minimum continuous run",
+        "constraint_type": "min_continuous_run",
+        "severity": "operational",
+        "slot": null,
+        "message": "Extruder minimum continuous run: schedule does not satisfy min_continuous_run",
+        "asset_ids": [
+          "machine_a"
+        ]
+      },
+      {
+        "constraint_id": "sequence_ab",
+        "constraint_title": "Packaging after extrusion",
+        "constraint_type": "precedence",
+        "severity": "operational",
+        "slot": null,
+        "message": "Packaging after extrusion: schedule does not satisfy precedence",
+        "asset_ids": [
+          "machine_b",
+          "machine_a"
+        ]
+      },
+      {
+        "constraint_id": "air_a",
+        "constraint_title": "Air supply for Extruder A",
+        "constraint_type": "co_requirement",
+        "severity": "operational",
+        "slot": null,
+        "message": "Air supply for Extruder A: schedule does not satisfy co_requirement",
+        "asset_ids": [
+          "machine_a",
+          "compressor"
+        ]
+      },
+      {
+        "constraint_id": "air_b",
+        "constraint_title": "Air supply for Packaging B",
+        "constraint_type": "co_requirement",
+        "severity": "operational",
+        "slot": null,
+        "message": "Air supply for Packaging B: schedule does not satisfy co_requirement",
+        "asset_ids": [
+          "machine_b",
+          "compressor"
+        ]
+      },
+      {
+        "constraint_id": "water_c",
+        "constraint_title": "Curing water loop",
+        "constraint_type": "co_requirement",
+        "severity": "safety",
+        "slot": null,
+        "message": "Curing water loop: schedule does not satisfy co_requirement",
+        "asset_ids": [
+          "machine_c",
+          "pump"
+        ]
+      },
+      {
+        "constraint_id": "cool_c",
+        "constraint_title": "Curing cooling and cooldown",
+        "constraint_type": "co_requirement",
+        "severity": "safety",
+        "slot": null,
+        "message": "Curing cooling and cooldown: schedule does not satisfy co_requirement",
+        "asset_ids": [
+          "machine_c",
+          "chiller"
+        ]
+      }
+    ],
+    "unverified_constraints": [],
+    "verified_at": "2026-12-07T22:47:30.039132+00:00"
+  },
+  "diagnosis": null,
+  "certificate": {
+    "certificate_id": "cert_126a8af801e9ce7651db",
+    "run_id": "6d84bed3-7f9a-4ad9-83f6-92c03968d229",
+    "issued_at": "2026-12-07T22:47:30.038928+00:00",
+    "snapshot_hash": "e6d8ba7aeabedc4f1342830ce611fecc13289c2245b3036880d167d0d731a1be",
+    "plan_hash": "75806539c8bd99bc246cc9e744688e2d6492b807eee8d5095915869bba01b52c",
+    "solver_status": "OPTIMAL",
+    "admitted_constraints": [],
+    "rejected_or_quarantined": [],
+    "verification_report": {
+      "passed": true,
+      "checks_run": 20,
+      "violations": [],
+      "unverified_constraints": [],
+      "verified_at": "2026-12-07T22:47:30.038887+00:00"
+    },
+    "diagnosis": null,
+    "uncertainty_flags": [
+      "Baseline only: undiscovered operational rules are outside admitted checks"
+    ],
+    "engineer_approval_status": "AWAITING_APPROVAL",
+    "attestation_note": "This certificate attests strictly to deterministic checks performed against approved constraints and snapshot state. It is not a physical safety certification."
+  }
+}

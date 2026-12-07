@@ -1,0 +1,167 @@
+{
+  "certificate_id": "cert_826e188f0b45b9fb0252",
+  "run_id": "cc62966e-31fb-4542-b2b7-7d9d907f0b4f",
+  "issued_at": "2026-12-07T22:47:30.426173+00:00",
+  "snapshot_hash": "2f68f3485dcc98078c3337bdd7db80aaa2c2e4afb1d98b47db567cce78f2a0b1",
+  "plan_hash": "03082b1857ff5f27226b82165a68bfdafe209da8c1005da9b9487e4bdfc18a7d",
+  "solver_status": "OPTIMAL",
+  "admitted_constraints": [
+    {
+      "id": "rule_725428fbde6edbee",
+      "title": "Air Compressor CP-X200 MUST remain continuously energized whenever Extruder A EX-200 is op",
+      "type": "co_requirement",
+      "params": {
+        "trigger_asset_id": "machine_a",
+        "required_asset_id": "compressor",
+        "cooldown_slots": 0
+      },
+      "source_doc_title": "Equipment Operations Manual",
+      "source_doc_id": "doc_manual",
+      "page_number": 1,
+      "exact_quote": "Air Compressor CP-X200 MUST remain continuously energized whenever Extruder A EX-200 is operating.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.070990+00:00"
+    },
+    {
+      "id": "rule_2d6e40679b35c4de",
+      "title": "Air Compressor CP-X200 MUST remain continuously energized whenever Packaging Line B PK-450",
+      "type": "co_requirement",
+      "params": {
+        "trigger_asset_id": "machine_b",
+        "required_asset_id": "compressor",
+        "cooldown_slots": 0
+      },
+      "source_doc_title": "Equipment Operations Manual",
+      "source_doc_id": "doc_manual",
+      "page_number": 1,
+      "exact_quote": "Air Compressor CP-X200 MUST remain continuously energized whenever Packaging Line B PK-450 is operating.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.094225+00:00"
+    },
+    {
+      "id": "rule_41a965d70e80b544",
+      "title": "Water Pump WP-120 must operate whenever Thermal Curing C TC-900 is active to maintain cool",
+      "type": "co_requirement",
+      "params": {
+        "trigger_asset_id": "machine_c",
+        "required_asset_id": "pump",
+        "cooldown_slots": 0
+      },
+      "source_doc_title": "Equipment Operations Manual",
+      "source_doc_id": "doc_manual",
+      "page_number": 2,
+      "exact_quote": "Water Pump WP-120 must operate whenever Thermal Curing C TC-900 is active to maintain cooling loop pressure.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.122773+00:00"
+    },
+    {
+      "id": "rule_1c65bb1502b0fd7e",
+      "title": "Packaging Line B PK-450 must NOT start until Extruder A EX-200 has completed all required ",
+      "type": "precedence",
+      "params": {
+        "before_asset_id": "machine_a",
+        "after_asset_id": "machine_b",
+        "gap_slots": 0
+      },
+      "source_doc_title": "SOP-04 Line Sequencing",
+      "source_doc_id": "doc_sop_v1_1",
+      "page_number": 1,
+      "exact_quote": "Packaging Line B PK-450 must NOT start until Extruder A EX-200 has completed all required batches.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.179845+00:00"
+    },
+    {
+      "id": "rule_9f2ef5b5abf90081",
+      "title": "EFFECTIVE IMMEDIATELY (supersedes SOP-04 v1.1 Section 2): After startup, Extruder A EX-200",
+      "type": "min_continuous_run",
+      "params": {
+        "min_slots": 3
+      },
+      "source_doc_title": "ECN-2026-03 Thermal Update",
+      "source_doc_id": "doc_ecn",
+      "page_number": 1,
+      "exact_quote": "EFFECTIVE IMMEDIATELY (supersedes SOP-04 v1.1 Section 2): After startup, Extruder A EX-200 must operate continuously for at least 180 minutes without interruption.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.210287+00:00"
+    },
+    {
+      "id": "rule_0c22a7d874442227",
+      "title": "Industrial Chiller CH-500 must operate during all active hours of Thermal Curing C TC-900 ",
+      "type": "co_requirement",
+      "params": {
+        "trigger_asset_id": "machine_c",
+        "required_asset_id": "chiller",
+        "cooldown_slots": 1
+      },
+      "source_doc_title": "ECN-2026-03 Thermal Update",
+      "source_doc_id": "doc_ecn",
+      "page_number": 1,
+      "exact_quote": "Industrial Chiller CH-500 must operate during all active hours of Thermal Curing C TC-900 PLUS 1 hour (60 minutes) of post-curing cooldown. SAFETY CRITICAL.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.241758+00:00"
+    },
+    {
+      "id": "rule_701b5abff8c29fa2",
+      "title": "Maintenance Work Order #MWO-408: Thermal Curing C TC-900 is LOCKED OUT for bearing calibra",
+      "type": "maintenance_window",
+      "params": {
+        "start_slot": 3,
+        "end_slot": 5
+      },
+      "source_doc_title": "MWO-408 & Shift Memorandum",
+      "source_doc_id": "doc_mwo",
+      "page_number": 1,
+      "exact_quote": "Maintenance Work Order #MWO-408: Thermal Curing C TC-900 is LOCKED OUT for bearing calibration from 11:00 to 13:00.",
+      "approval_status": "approved",
+      "reviewed_by": "Demo Engineer (simulated review)",
+      "reviewed_at": "2026-12-07T22:47:30.271194+00:00"
+    }
+  ],
+  "rejected_or_quarantined": [
+    {
+      "id": "rule_bfe202f9697c3c2b",
+      "title": "Air Compressor CP-X100 may operate in 60-minute warm-start increments.",
+      "sceptic_verdict": "reject",
+      "sceptic_notes": "MODEL MISMATCH CAUGHT: rule applies to a different equipment variant.",
+      "approval_status": "rejected"
+    },
+    {
+      "id": "rule_edd94172f789b4b3",
+      "title": "Avoid running heavy equipment during dusty afternoon winds when possible.",
+      "sceptic_verdict": "challenge",
+      "sceptic_notes": "Ambiguous or low-confidence semantics require engineer clarification.",
+      "approval_status": "quarantined"
+    },
+    {
+      "id": "rule_59e63dd5d8862c28",
+      "title": "Extruder A EX-200 may operate in 60-minute warm-start increments.",
+      "sceptic_verdict": "reject",
+      "sceptic_notes": "SUPERSEDED BY ECN-2026-03 Thermal Update: obsolete operating procedure.",
+      "approval_status": "rejected"
+    },
+    {
+      "id": "rule_d846238734bb49f6",
+      "title": "Shift Supervisor Informal Memo: Try to schedule Thermal Curing C TC-900 during 11:00 to 13",
+      "sceptic_verdict": "reject",
+      "sceptic_notes": "CONTRADICTION REJECTED: authoritative lockout in MWO-408 & Shift Memorandum, page 1.",
+      "approval_status": "rejected"
+    }
+  ],
+  "verification_report": {
+    "passed": true,
+    "checks_run": 27,
+    "violations": [],
+    "unverified_constraints": [],
+    "verified_at": "2026-12-07T22:47:30.426099+00:00"
+  },
+  "diagnosis": null,
+  "uncertainty_flags": [],
+  "engineer_approval_status": "REVIEWED_CONSTRAINTS_ONLY",
+  "attestation_note": "This certificate attests strictly to deterministic checks performed against approved constraints and snapshot state. It is not a physical safety certification."
+}
