@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FileText, Upload, ArrowUpRight } from "lucide-react";
 import { DashboardState, Action } from "@/lib/api";
 import type { Constraint } from "@/lib/types";
+import { ruleTitle } from "@/lib/rules";
 export default function DocumentCenter({
   state,
   act,
@@ -17,6 +18,15 @@ export default function DocumentCenter({
     evidence?.source_doc_id || state.documents[0]?.id,
   );
   const [quote, setQuote] = useState(evidence);
+  const knownIds = useRef(new Set(state.documents.map((d) => d.id)));
+  useEffect(() => {
+    const added = state.documents.find((d) => !knownIds.current.has(d.id));
+    knownIds.current = new Set(state.documents.map((d) => d.id));
+    if (added) {
+      setSelected(added.id);
+      setQuote(null);
+    }
+  }, [state.documents]);
   useEffect(() => {
     if (evidence) {
       setSelected(evidence.source_doc_id);
@@ -38,19 +48,16 @@ export default function DocumentCenter({
         <div>
           <div className="eyebrow">SOURCE OF TRUTH / DOCUMENT CONTROL</div>
           <h1>Documents & evidence</h1>
-          <p>
-            Page-level provenance with SHA-256 identity and exact source
-            quotations.
-          </p>
+          <p>The operating instructions behind every decision.</p>
         </div>
         <span className="shift-tag">
-          {state.documents.length} CONTROLLED SOURCES
+          {state.documents.length} source documents
         </span>
       </div>
       <div className="document-layout">
         <aside className="panel document-list">
           <div className="panel-header">
-            <span>DOCUMENT REGISTER</span>
+            <span>Document register</span>
           </div>
           {state.documents.map((d) => (
             <button
@@ -65,7 +72,8 @@ export default function DocumentCenter({
               <div>
                 <strong>{d.title}</strong>
                 <span className="micro">
-                  {d.doc_type} / V{d.version} / {d.pages.length} PAGES
+                  {d.doc_type} · v{d.version} · {d.pages.length}{" "}
+                  {d.pages.length === 1 ? "page" : "pages"}
                 </span>
                 <code>{d.sha256.slice(0, 18)}</code>
               </div>
@@ -117,11 +125,11 @@ export default function DocumentCenter({
           </div>
           <div className="document-meta">
             <span>
-              <b>VERSION</b>
+              <b>Version</b>
               {doc?.version}
             </span>
             <span>
-              <b>EFFECTIVE</b>
+              <b>Effective</b>
               {doc?.effective_date}
             </span>
             <span className="hash-full">
@@ -144,15 +152,23 @@ export default function DocumentCenter({
                     TEXT LAYER
                   </span>
                   <div>
-                    {index >= 0 ? (
-                      <>
-                        {text.slice(0, index)}
-                        <mark>{q}</mark>
-                        {text.slice(index + q.length)}
-                      </>
-                    ) : (
-                      p.text
-                    )}
+                    {p.text.split("\n\n").map((paragraph, i) => {
+                      const clean = paragraph.replace(/\s+/g, " ").trim();
+                      const match = q ? clean.indexOf(q) : -1;
+                      return (
+                        <p key={i}>
+                          {match >= 0 ? (
+                            <>
+                              {clean.slice(0, match)}
+                              <mark>{q}</mark>
+                              {clean.slice(match + q.length)}
+                            </>
+                          ) : (
+                            paragraph
+                          )}
+                        </p>
+                      );
+                    })}
                   </div>
                 </article>
               );
@@ -161,7 +177,7 @@ export default function DocumentCenter({
         </section>
         <aside className="panel evidence-list">
           <div className="panel-header">
-            <span>LINKED RULES</span>
+            <span>Linked rules</span>
           </div>
           {state.constraints
             .filter((c) => c.source_doc_id === doc?.id)
@@ -174,9 +190,12 @@ export default function DocumentCenter({
                 <span className={`badge ${c.approval_status}`}>
                   {c.approval_status}
                 </span>
-                <strong>{c.title}</strong>
+                <strong>{ruleTitle(c)}</strong>
                 <span className="micro">
-                  PAGE {c.page_number} / {c.constraint_type}
+                  Page {c.page_number} ·{" "}
+                  {c.criticality === "safety"
+                    ? "Safety critical"
+                    : "Operational"}
                 </span>
               </button>
             ))}

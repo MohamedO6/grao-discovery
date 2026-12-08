@@ -62,10 +62,10 @@ export type Action = (path: string, body?: unknown) => Promise<void>;
 export const shortHash = (hash?: string) =>
   hash ? hash.slice(0, 12) : "awaiting snapshot";
 export const assetColors = [
-  "#38BDF8",
-  "#10B981",
-  "#F59E0B",
-  "#64748B",
-  "#A3E635",
-  "#14B8A6",
+  "#B65E3B",
+  "#41688B",
+  "#9C812F",
+  "#71816A",
+  "#7F6D82",
+  "#4C8281",
 ];

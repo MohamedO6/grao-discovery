@@ -31,12 +31,12 @@ function Gantt({
         <span>{title}</span>
         <span className={`badge ${oracle?.passed ? "approved" : "rejected"}`}>
           {!run
-            ? "NOT SOLVED"
+            ? "Not solved"
             : !hasPlan
               ? run.plan.solver_status
               : oracle?.passed
-                ? "ORACLE COMPLIANT"
-                : `${oracle?.violations.length} VIOLATIONS`}
+                ? "Plant rules met"
+                : `${oracle?.violations.length} unmet rules`}
         </span>
       </div>
       <div className="gantt-grid">
@@ -67,9 +67,9 @@ function Gantt({
                       active
                         ? {
                             background: related
-                              ? "#EF444433"
+                              ? "#F0D6CA"
                               : assetColors[i] + "55",
-                            borderColor: related ? "#EF4444" : assetColors[i],
+                            borderColor: related ? "#A83131" : assetColors[i],
                           }
                         : undefined
                     }
@@ -129,9 +129,9 @@ export default function ScheduleSimulator({
       <div className="view-heading">
         <div>
           <div className="eyebrow">SCHEDULE SIMULATOR / RESILIENCE TEST</div>
-          <h1>Dispatch, verify, adapt</h1>
+          <h1>Shift schedule</h1>
           <p>
-            Compare mathematical optimality with plant reality. Stress the
+            Compare the starting plan with reviewed operating rules. Test the
             current operating envelope.
           </p>
         </div>
@@ -144,23 +144,19 @@ export default function ScheduleSimulator({
           <Gantt
             run={state.baseline_run}
             assets={state.assets}
-            title="01 / FIXED BASELINE"
+            title="Starting plan"
           />
         )}
-        <Gantt
-          run={run}
-          assets={state.assets}
-          title="02 / GRAO DISCOVERED PLAN"
-        />
+        <Gantt run={run} assets={state.assets} title="Reviewed plan" />
       </div>
       <section className="panel power-chart">
         <div className="panel-header">
           <span>
             <Zap size={14} />
-            HOURLY POWER ENVELOPE
+            Hourly power demand
           </span>
           <span className="micro">
-            STACKED DISPATCH / kW / {chartRun?.plan.solver_status}
+            Dispatched load / kW / {chartRun?.plan.solver_status}
           </span>
         </div>
         <div className="chart-container">
@@ -169,13 +165,13 @@ export default function ScheduleSimulator({
               data={data}
               margin={{ top: 20, right: 25, left: 0, bottom: 5 }}
             >
-              <CartesianGrid stroke="#232A35" vertical={false} />
-              <XAxis dataKey="hour" stroke="#8B949E" tick={{ fontSize: 11 }} />
-              <YAxis stroke="#8B949E" tick={{ fontSize: 11 }} />
+              <CartesianGrid stroke="#DDE3D4" vertical={false} />
+              <XAxis dataKey="hour" stroke="#65745D" tick={{ fontSize: 11 }} />
+              <YAxis stroke="#65745D" tick={{ fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
-                  background: "#161B22",
-                  border: "1px solid #3B4659",
+                  background: "#FFFFFF",
+                  border: "1px solid #C8D3BE",
                   fontSize: 12,
                 }}
               />
@@ -194,7 +190,7 @@ export default function ScheduleSimulator({
                 type="stepAfter"
                 dataKey="ceiling"
                 name="Available ceiling"
-                stroke="#EF4444"
+                stroke="#A83131"
                 strokeDasharray="6 4"
                 strokeWidth={2}
                 dot={false}
@@ -207,10 +203,10 @@ export default function ScheduleSimulator({
         <div className="panel-header">
           <span>
             <Activity size={15} />
-            JUDGE CHAOS INJECTOR
+            Test a change in plant conditions
           </span>
           <span className="micro">
-            EVERY EVENT FREEZES A NEW SNAPSHOT & REPLANS
+            Each change creates a new plan and decision record
           </span>
         </div>
         <div className="chaos-actions">
@@ -283,10 +279,22 @@ export default function ScheduleSimulator({
         </div>
       </section>
       {state.latest_run?.diagnosis?.infeasible && (
-        <section className="diagnosis">
+        <section
+          className="diagnosis"
+          tabIndex={-1}
+          aria-label="Infeasibility diagnosis"
+        >
           <div className="eyebrow text-red">INFEASIBLE / EXECUTION BLOCKED</div>
           <h2>Operating targets exceed the feasible envelope</h2>
-          <p>{state.latest_run.diagnosis.summary}</p>
+          <p>
+            No schedule can meet the current production targets while keeping
+            the plant's safety rules, maintenance windows and power limits.
+            Review the conflicting targets below and choose an available repair.
+          </p>
+          <details className="rule-details">
+            <summary>Technical conflict report</summary>
+            <p>{state.latest_run.diagnosis.summary}</p>
+          </details>
           <ul>
             {state.latest_run.diagnosis.conflicting_titles.map((t) => (
               <li key={t}>{t}</li>
@@ -305,8 +313,12 @@ export default function ScheduleSimulator({
                 }
               >
                 <strong>{p.title}</strong>
-                <span>{p.description}</span>
-                <span className="text-green">APPLY SAFE REPAIR →</span>
+                <span>
+                  {p.action_type === "enable_solar"
+                    ? "Use the available on-site solar generation while keeping the grid ceiling and safety rules."
+                    : p.description}
+                </span>
+                <span className="text-green">Apply safe repair</span>
               </button>
             ))}
             {!state.latest_run.diagnosis.proposals.length && (

@@ -2,6 +2,14 @@
 
 An industrial scheduling demonstration where agents extract evidence, CP-SAT schedules production, and an independent Python runtime shield checks the result. The control center shows why a mathematically optimal baseline can still break plant operating rules.
 
+## User guide and interface
+
+Download the [complete Arabic user guide (20-page PDF)](frontend/public/grao-user-guide-ar.pdf). It covers the six views, first-run walkthrough, evidence review, scheduling, power and solar, faults and safe repairs, exports, benchmarking, setup and troubleshooting. The same guide is available from the sidebar and in-app quick start.
+
+The v1.1 interface uses a purpose-built workshop identity: a custom GRAO mark, machine line drawings, a graphite navigation rail, clear action colors, larger type, searchable human-readable rules and contextual next steps. Views have direct links (`#overview`, `#documents`, `#review`, `#schedule`, `#certificate`, `#benchmarks`) and support browser history. Reset has a cancel path, reviews are traceable, and mobile navigation supports keyboard focus management.
+
+See [the design rationale](docs/DESIGN_SYSTEM.md). The guide source is [tools/build-user-guide.py](tools/build-user-guide.py); install `tools/requirements-guide.txt` and run it to rebuild the PDF from the committed, real interface screenshots. These authoring dependencies are separate from the application runtime.
+
 ## Run locally on Windows
 
 Requires Python 3.13 and Node.js 22 or later. From the repository root:
@@ -31,11 +39,11 @@ Open **http://127.0.0.1:3000**. API documentation: **http://127.0.0.1:8000/docs*
 
 ## Five-minute demonstration
 
-1. **Schedule & chaos:** the optimal fixed baseline has six oracle violations. It meets production and grid constraints but splits the extruder run and omits air/cooling dependencies.
+1. **Shift schedule:** the optimal fixed baseline has six oracle violations. It meets production and grid constraints but splits the extruder run and omits air/cooling dependencies.
 2. **Run discovery:** watch Reader → Sceptic → Steward audit eleven candidate rules. Three traps are rejected and vague dusty-wind guidance is quarantined. Seven valid rules await engineer review.
-3. **Discovery & HIL:** inspect source evidence, enter the demo reviewer label, and approve each pending rule. Each action freezes a new snapshot and replans. The final plan passes all seven plant rules and the independent oracle.
-4. **Schedule & chaos:** inject a Machine B fault or a grid drop. At 65 kW, curing and its hard cooling requirements are infeasible. The diagnoser extracts an assumption core while retaining safety, lockout, fault, and grid boundaries. Apply the tested solar repair to recover a compliant schedule.
-5. **Decision certificate:** inspect source quotes, reviewer timestamps, hashes, and 27 independent checks. Download JSON. **Ablation lab:** run the eighteen labelled synthetic cases. **Reset demo** returns to the pre-discovery baseline.
+3. **Rule review:** inspect source evidence, enter the demo reviewer label, and approve each pending rule. Each action freezes a new snapshot and replans. The final plan passes all seven plant rules and the independent oracle.
+4. **Shift schedule:** inject a Machine B fault or a grid drop. At 65 kW, curing and its hard cooling requirements are infeasible. The diagnoser extracts an assumption core while retaining safety, lockout, fault, and grid boundaries. Apply the tested solar repair to recover a compliant schedule.
+5. **Decision record:** inspect source quotes, reviewer timestamps, hashes, and 27 independent checks. Download JSON. **Benchmark lab:** run the eighteen labelled synthetic cases. **Reset demo** returns to the pre-discovery baseline.
 
 ## What is real, and what is simulated
 
@@ -70,7 +78,7 @@ TypeScript contracts are generated from Pydantic JSON Schema; regenerate them af
 
 `examples/` contains exported baseline, verified, infeasible and repaired runs, a decision certificate, and the measured ablation output. Regenerate them with `backend/.venv/Scripts/python.exe backend/export_demo_evidence.py`; this uses a temporary database and explicitly simulated engineer reviews.
 
-The browser audit covered baseline failure, discovery traces, all seven individual approvals, a compliant schedule, 65 kW infeasibility, solar recovery, evidence highlighting, JSON download, and benchmark rendering. All six PDF pages were rendered with Poppler and visually inspected.
+The browser audit covered desktop and mobile navigation, keyboard focus, baseline failure, discovery traces, all seven individual approvals, review-state persistence, a compliant schedule, 65 kW infeasibility, solar recovery, evidence highlighting, PDF upload, JSON download, and benchmark rendering. The six source-document pages and all twenty user-guide pages were rendered with Poppler and visually inspected.
 
 ## Structure
 

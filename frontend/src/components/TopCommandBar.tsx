@@ -1,49 +1,76 @@
 import {
-  Activity,
   Play,
   ScanLine,
-  RotateCcw,
   Sun,
   LoaderCircle,
+  Menu,
+  HelpCircle,
 } from "lucide-react";
-import { DashboardState, Action, shortHash } from "@/lib/api";
+import { DashboardState, Action } from "@/lib/api";
 export default function TopCommandBar({
   state,
   busy,
   act,
   connected,
+  title,
+  onMenu,
+  onHelp,
 }: {
   state: DashboardState;
   busy: string;
   act: Action;
   connected: boolean;
+  title: string;
+  onMenu: () => void;
+  onHelp: () => void;
 }) {
   return (
-    <>
-      <header className="command-bar">
-        <div className="brand">
-          <span className="brand-mark">
-            <Activity size={21} />
-          </span>
-          <div>
-            GRAO<span className="brand-sub">DISCOVERY</span>
-          </div>
-          <span className="line-id">LINE / 01</span>
-        </div>
-        <div className="snapshot">
-          <span className="micro">ACTIVE SNAPSHOT</span>
-          <code>{shortHash(state.latest_run?.snapshot.snapshot_hash)}</code>
-        </div>
-        <div className="command-spacer" />
-        <div className="grid-value">
-          <span className="micro">GRID CEILING</span>
-          <strong>
-            {state.power_budget_kw}
-            <small> kW</small>
-          </strong>
-        </div>
+    <header className="workspace-header">
+      <div className="workspace-location">
+        <button
+          className="icon-button mobile-menu"
+          aria-label="Open navigation"
+          onClick={onMenu}
+        >
+          <Menu size={20} />
+        </button>
+        <span>
+          Cairo plant<span className="location-divider">/</span>
+          <strong>{title}</strong>
+        </span>
+      </div>
+      <div className="header-tools">
+        <span
+          className="mode-label"
+          title={
+            state.llm_mode === "replay"
+              ? "Deterministic replay. No live language model is being called."
+              : `Live extraction with ${state.llm_mode}`
+          }
+        >
+          <i />
+          {state.llm_mode === "replay"
+            ? "Replay workspace"
+            : state.llm_mode.toUpperCase()}
+        </span>
+        <span className={`connection ${connected ? "connected" : ""}`}>
+          <i />
+          {connected ? "Connected" : "Reconnecting"}
+        </span>
+        <button className="icon-button" aria-label="Open help" onClick={onHelp}>
+          <HelpCircle size={18} />
+        </button>
+      </div>
+      <div className="operating-controls">
+        <span className="shift-label">
+          Day shift <b>08:00—18:00</b>
+        </span>
+        <span className="ceiling-label">
+          Grid <strong>{state.power_budget_kw}</strong> kW
+        </span>
         <button
           className={`solar ${state.solar_enabled ? "on" : ""}`}
+          aria-label="Solar dispatch"
           aria-pressed={state.solar_enabled}
           disabled={!!busy}
           onClick={() =>
@@ -53,36 +80,19 @@ export default function TopCommandBar({
             })
           }
         >
-          <Sun size={16} /> PV{" "}
+          <Sun size={16} />
+          <span>Solar</span>
           <span className="switch">
             <i />
           </span>
         </button>
-        <span className="mode-pill">
-          {state.llm_mode === "replay"
-            ? "REPLAY MODE"
-            : state.llm_mode.toUpperCase()}
-        </span>
-        <span className={`live ${connected ? "" : "offline"}`}>
-          <i />
-          {connected ? "LIVE" : "CONNECTING"}
-        </span>
-      </header>
-      <div className="action-bar">
-        <div>
-          <span className="micro">OPERATIONS WORKSPACE</span>
-          <span className="muted">
-            Cairo facility <span className="slash">/</span> Day shift
-            08:00–18:00
-          </span>
-        </div>
-        <div className="actions">
-          <button disabled={!!busy} onClick={() => act("/demo/reset", {})}>
-            <RotateCcw size={14} />
-            Reset demo
-          </button>
+        <div className="toolbar-actions">
           <button disabled={!!busy} onClick={() => act("/discover", {})}>
-            <ScanLine size={15} />
+            {busy === "/discover" ? (
+              <LoaderCircle className="spin" size={15} />
+            ) : (
+              <ScanLine size={15} />
+            )}
             Run discovery
           </button>
           <button
@@ -90,7 +100,7 @@ export default function TopCommandBar({
             disabled={!!busy}
             onClick={() => act("/runs", {})}
           >
-            {busy ? (
+            {busy && busy !== "/discover" ? (
               <LoaderCircle className="spin" size={15} />
             ) : (
               <Play size={14} />
@@ -99,6 +109,6 @@ export default function TopCommandBar({
           </button>
         </div>
       </div>
-    </>
+    </header>
   );
 }

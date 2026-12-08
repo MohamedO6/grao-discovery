@@ -29,12 +29,9 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
     <>
       <div className="view-heading">
         <div>
-          <div className="eyebrow">AUDIT DOSSIER / IMMUTABLE RUN EVIDENCE</div>
-          <h1>Decision certificate</h1>
-          <p>
-            Snapshot-bound evidence, admission history, and independent
-            arithmetic checks.
-          </p>
+          <div className="eyebrow">Decision record</div>
+          <h1>Decision record</h1>
+          <p>Review the evidence, checks and approvals behind this plan.</p>
         </div>
         <button onClick={download}>
           <Download size={15} />
@@ -45,11 +42,11 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
         <div className="certificate-banner">
           <ShieldCheck size={36} />
           <div>
-            <span className="micro">GRAO / DETERMINISTIC DECISION RECORD</span>
+            <span className="micro">GRAO · Decision record</span>
             <h2>
               {c.verification_report.passed
-                ? "Admitted constraints verified"
-                : "Execution not verified"}
+                ? "Reviewed rules verified"
+                : "This plan is not verified"}
             </h2>
             <code>{c.certificate_id}</code>
           </div>
@@ -63,16 +60,16 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
           <div>
             <span className="micro">
               <Fingerprint size={13} />
-              SNAPSHOT HASH
+              Snapshot hash
             </span>
             <code>{c.snapshot_hash}</code>
           </div>
           <div>
-            <span className="micro">PLAN HASH</span>
+            <span className="micro">Plan hash</span>
             <code>{c.plan_hash}</code>
           </div>
           <div>
-            <span className="micro">RUN / ISSUED</span>
+            <span className="micro">Run / issued</span>
             <code>{c.run_id}</code>
             <span>
               {new Date(c.issued_at).toLocaleString("en-GB", {
@@ -82,7 +79,7 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
             </span>
           </div>
           <div>
-            <span className="micro">ENGINEER ADMISSION</span>
+            <span className="micro">Engineer review</span>
             <strong className="text-amber">{c.engineer_approval_status}</strong>
             <span>Solver time {run?.plan.solve_time_ms.toFixed(2)} ms</span>
           </div>
@@ -98,10 +95,10 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
             <strong>
               {c.verification_report.checks_run -
                 c.verification_report.violations.length}{" "}
-              / {c.verification_report.checks_run} CHECKS PASSED
+              / {c.verification_report.checks_run} checks passed
             </strong>
             <span className="muted">
-              Oracle compliance:{" "}
+              Plant rules:{" "}
               {run?.verification_against_oracle?.passed ? "PASS" : "FAIL"}
             </span>
           </div>
@@ -112,12 +109,12 @@ export default function CertificateModal({ run }: { run: RunLog | null }) {
           ))}
         </div>
         <div className="certificate-section">
-          <h3>Admitted evidence / {c.admitted_constraints.length} rules</h3>
+          <h3>Approved evidence / {c.admitted_constraints.length} rules</h3>
           {c.admitted_constraints.map((rule, i) => (
             <article className="certificate-rule" key={i}>
               <div>
                 <strong>{String(rule.title)}</strong>
-                <span className="badge approved">APPROVED</span>
+                <span className="badge approved">Approved</span>
               </div>
               <blockquote>{String(rule.exact_quote)}</blockquote>
               <span className="micro">

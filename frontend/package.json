@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "format": "prettier --write src/app src/components src/lib/api.ts next.config.ts package.json tsconfig.json"
+    "format": "prettier --write src/app src/components src/lib/api.ts src/lib/rules.ts next.config.ts package.json tsconfig.json"
   },
   "dependencies": {
     "@xyflow/react": "^12.9.0",

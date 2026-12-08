@@ -37,7 +37,7 @@ export default function AblationLab() {
       <div className="view-heading">
         <div>
           <div className="eyebrow">ABLATION LAB / MEASURED EVIDENCE</div>
-          <h1>What does each gate contribute?</h1>
+          <h1>Benchmark lab</h1>
           <p>
             Same labelled corpus. Four admission configurations. Independent
             plant oracle.
@@ -45,12 +45,12 @@ export default function AblationLab() {
         </div>
         <button className="primary" onClick={run} disabled={busy}>
           <Play size={14} />
-          {busy ? "Running benchmark…" : "Run ablation benchmark"}
+          {busy ? "Running benchmark…" : "Run benchmark"}
         </button>
       </div>
       <div className="mode-notice">
         <FlaskConical size={16} />
-        SYNTHETIC REPLAY EVALUATION · 18 LABELLED SCENARIOS
+        18 labelled examples · deterministic replay evaluation
         <span className="muted">
           6 clean / 4 model variants / 3 superseded / 3 contradictory / 2
           ambiguous
@@ -64,7 +64,7 @@ export default function AblationLab() {
       {!result ? (
         <section className="panel empty benchmark-empty">
           <FlaskConical size={38} />
-          <h2>Make the comparison reproducible</h2>
+          <h2>Measure what the review gates change</h2>
           <p>
             Run the labelled extraction fixtures and a full plant solve for each
             configuration.
@@ -77,9 +77,9 @@ export default function AblationLab() {
         <>
           <section className="panel">
             <div className="panel-header">
-              <span>ADMISSION QUALITY / %</span>
+              <span>Rule admission quality (%)</span>
               <span className="micro">
-                {result.fixture_count} LABELLED CASES
+                {result.fixture_count} labelled cases
               </span>
             </div>
             <div className="benchmark-chart">
@@ -88,29 +88,29 @@ export default function AblationLab() {
                   data={data}
                   margin={{ top: 25, right: 30, left: 0, bottom: 10 }}
                 >
-                  <CartesianGrid stroke="#232A35" vertical={false} />
+                  <CartesianGrid stroke="#DDE3D4" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    stroke="#8B949E"
+                    stroke="#65745D"
                     tick={{ fontSize: 11 }}
                   />
                   <YAxis
                     domain={[0, 100]}
-                    stroke="#8B949E"
+                    stroke="#65745D"
                     tick={{ fontSize: 11 }}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: "#161B22",
-                      border: "1px solid #3B4659",
+                      background: "#FFFFFF",
+                      border: "1px solid #C8D3BE",
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Precision" fill="#38BDF8" maxBarSize={45} />
-                  <Bar dataKey="Recall" fill="#10B981" maxBarSize={45} />
+                  <Bar dataKey="Precision" fill="#335A81" maxBarSize={45} />
+                  <Bar dataKey="Recall" fill="#28604A" maxBarSize={45} />
                   <Bar
                     dataKey="Trap rejection"
-                    fill="#F59E0B"
+                    fill="#9C812F"
                     maxBarSize={45}
                   />
                 </BarChart>
@@ -119,20 +119,22 @@ export default function AblationLab() {
           </section>
           <section className="panel">
             <div className="panel-header">
-              <span>EXACT METRICS / NO EXECUTABLE PLAN ≠ ZERO VIOLATIONS</span>
+              <span>
+                Measured results. No plan means violations are not measurable.
+              </span>
             </div>
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>CONFIGURATION</th>
-                    <th>PRECISION</th>
-                    <th>RECALL</th>
-                    <th>TRAP REJECTION</th>
-                    <th>UNAPPROVED CRITICAL</th>
-                    <th>EXECUTABLE</th>
-                    <th>ORACLE VIOLATIONS</th>
-                    <th>AVG MS</th>
+                    <th>Configuration</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>Trap rejection</th>
+                    <th>Unapproved safety rules</th>
+                    <th>Executable</th>
+                    <th>Plant rule violations</th>
+                    <th>Avg. ms</th>
                   </tr>
                 </thead>
                 <tbody>
